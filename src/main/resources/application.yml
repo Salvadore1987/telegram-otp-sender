@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: telegram-sms-sender
+
+server:
+  port: 8080
+
+# Telegram SMS Gateway Configuration
+telegram:
+  api:
+    url: ${TELEGRAM_API_URL:https://gatewayapi.telegram.org}
+    token: ${TELEGRAM_API_TOKEN:}
+  callback-url: ${TELEGRAM_CALLBACK_URL:}
+  http-client:
+    connect-timeout: 10s
+    read-timeout: 30s
+    write-timeout: 30s
+
+# Analytics Configuration
+sms:
+  analytics:
+    enabled: ${SMS_ANALYTICS_ENABLED:true}
+    max-records: ${SMS_ANALYTICS_MAX_RECORDS:10000}
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.kapitalbank.sms: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/telegram-sms-sender.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      total-size-cap: 1GB
